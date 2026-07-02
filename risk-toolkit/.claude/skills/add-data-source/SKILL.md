@@ -16,7 +16,9 @@ so it's a drop-in replacement for `load_price_series`.
 1. **Add a new function or module** next to `loader.py` in
    `src/risk_toolkit/data/` (e.g. `data/vendor_api.py`, or a new function
    in `loader.py` if it's a small variant like reading Parquet instead of
-   CSV). Match `load_price_series`'s contract:
+   CSV, or a convenience wrapper like `load_return_series` that composes
+   `load_price_series` + `compute_returns`). Match `load_price_series`'s
+   contract:
    - Returns a date-sorted `pd.Series` of prices, indexed by date (for a
      single asset), or a `pd.DataFrame` with one column per asset (for
      multi-asset sources feeding `Portfolio`).
