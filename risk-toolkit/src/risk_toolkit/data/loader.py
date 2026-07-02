@@ -29,3 +29,18 @@ def compute_returns(prices: pd.Series, method: str = "simple") -> pd.Series:
     else:
         raise ValueError(f"Unknown method: {method}")
     return returns.dropna()
+
+
+def load_return_series(
+    path: str | Path,
+    date_col: str = "date",
+    price_col: str = "price",
+    method: str = "simple",
+) -> pd.Series:
+    """Load a CSV of dated prices directly into a return series.
+
+    Convenience wrapper around `load_price_series` + `compute_returns` for
+    the common case where the prices themselves aren't needed separately.
+    """
+    prices = load_price_series(path, date_col=date_col, price_col=price_col)
+    return compute_returns(prices, method=method)
